@@ -6,7 +6,8 @@
   },
   "scripts": {
     "dev": "wrangler dev",
-    "build": "echo 'No build step'"
+    "build": "echo 'No build step'",
+    "deploy:worker": "wrangler deploy --tag \"$(printf %.12s \"${WORKERS_CI_COMMIT_SHA:-local}\")\" --message \"${WORKERS_CI_COMMIT_SHA:-local}\""
   },
   "allowScripts": {
     "esbuild": true,
